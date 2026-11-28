@@ -36,7 +36,7 @@
 
 - `just tools::check` validates configuration separately from CI.
 - `just tools::fix` formats configuration.
-- `.tools/` provides its own Nix shell through `.just/tools.justfile`.
+- `.tools/` provides its own Nix shell through `.just/tools.just`.
 
 ## Release
 
