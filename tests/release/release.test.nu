@@ -11,19 +11,6 @@ const FILES = [
 const VERSION = '0.2.0'
 
 
-def main []: nothing -> nothing {
-    test-bump-triggers-manual-pipeline
-    test-bump-rejects-invalid-kind
-    test-manifest-generate
-    test-release-rebuilds-once-if-main-advances
-    test-release-stops-if-main-advances-twice
-    test-release-does-not-retry-unrelated-push-errors
-    test-release-does-not-push-if-upload-fails
-    test-release-resumes-after-push-without-rebuilding
-    print '8 release regression tests passed'
-}
-
-
 def fixture []: nothing -> record {
     let root = (mktemp --directory)
     let repo = ($root | path join project)

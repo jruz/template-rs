@@ -3,6 +3,7 @@ mod just '.just/just.just'
 mod oxfmt '.just/oxfmt.just'
 mod git '.just/git.just'
 mod tools '.just/tools.just'
+mod nushell '.just/nushell.just'
 
 check:
     just just::fmt-check
@@ -23,6 +24,7 @@ install:
 
 test:
     just rust::test
+    just nushell::test
 
 run *ARGS='':
     just rust::run {{ ARGS }}
