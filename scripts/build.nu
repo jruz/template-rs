@@ -29,16 +29,9 @@ def build-command [build: record]: nothing -> string {
 }
 
 
-def project-cache-prefix []: nothing -> string {
-    let remote = (^git remote get-url origin)
-    let name = $remote | str trim | path basename | str replace --regex '\.git$' ''
-    $"($name)-release"
-}
-
-
 def run-build [build: record]: nothing -> nothing {
     log info $"building ($build.name) for ($build.targets | length) targets with profile ($build.profile)"
-    let cache_prefix = project-cache-prefix
+    let cache_prefix = $"($build.name)-release"
     let image_key = $BUILD_IMAGE | hash sha256 | str substring 0..11
     let target_volume = $"($cache_prefix)-target-($build.toolchain)-($image_key)"
     let uid = (^id --user | str trim)
