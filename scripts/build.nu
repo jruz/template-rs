@@ -22,7 +22,9 @@ def build-command [build: record]: nothing -> string {
     [
         'set -euo pipefail'
         $"mkdir --parents ($DIST_DIR)"
-        $"rustup toolchain install ($build.toolchain) --profile minimal --no-self-update --target ($install_targets)"
+        'exec 9>/build-cache/build.lock'
+        'flock 9'
+        $"flock /usr/local/rustup/install.lock rustup toolchain install ($build.toolchain) --profile minimal --no-self-update --target ($install_targets)"
         $"cargo zigbuild --locked --profile ($build.profile) ($build_targets)"
         ...$copies
     ] | str join (char newline)
