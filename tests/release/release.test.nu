@@ -36,7 +36,7 @@ version = "0.1.0"
     '[]' | save $state
     write-build-script
     write-mocks ($root | path join bin)
-    ^git add Cargo.toml Cargo.lock scripts/build.nu
+    ^git add Cargo.toml Cargo.lock scripts/build.nu justfile .just/rust.just
     ^git commit --quiet --message initial
     push-fixture
     {
@@ -55,7 +55,9 @@ def push-fixture []: nothing -> nothing {
 
 
 def write-build-script []: nothing -> nothing {
-    mkdir scripts
+    mkdir scripts .just
+    cp ($SCRIPT | path dirname | path join ../.just/rust.just) .just/rust.just
+    "mod rust '.just/rust.just'" | save justfile
     '
         def main [targets: string, profile: string] {
             let remote = $env.NU_RELEASE_TEST_REMOTE
